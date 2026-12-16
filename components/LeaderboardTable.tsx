@@ -33,19 +33,19 @@ export function LeaderboardTable({
   return (
     <div className="flex flex-col gap-2.5 w-full">
       <div className={`grid gap-3 w-full ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
-        <div className="flex flex-col rounded-2xl bg-white dark:bg-zinc-900 border-2 border-zinc-200 dark:border-zinc-800 shadow-md overflow-hidden">
+        <div className="flex flex-col rounded-2xl bg-white dark:bg-[#0b0714]/95 border-2 border-purple-200/80 dark:border-purple-500/30 shadow-md dark:shadow-[0_0_28px_-10px_rgba(147,51,234,0.3)] overflow-hidden">
           {isMobile && (
-            <div className="px-3.5 py-1.5 bg-emerald-800 text-emerald-100 text-xs font-bold flex items-center justify-between border-b border-emerald-900">
+            <div className="px-3.5 py-1.5 bg-purple-900 dark:bg-[#160b2c] text-purple-100 text-xs font-bold flex items-center justify-between border-b border-purple-500/30">
               <span className="flex items-center gap-1.5 font-mono">
                 <span>🏆</span>
                 <span>SLOT 1 - 10 (TOP 10)</span>
               </span>
-              <span className="text-[10px] text-emerald-200/80 font-mono">Geser tabel ↔</span>
+              <span className="text-[10px] text-purple-200/80 font-mono">Geser tabel ↔</span>
             </div>
           )}
           <div className="overflow-x-auto scrollbar-thin">
             <div className={`w-full min-w-0 ${isMobile ? 'min-w-[580px]' : ''}`}>
-              <div className="grid grid-cols-[50px_1fr_64px_1fr_195px_46px_46px] gap-1.5 items-center px-3 py-2 text-xs font-black uppercase tracking-wider text-white bg-emerald-700 dark:bg-emerald-800 text-center shadow-xs">
+              <div className="grid grid-cols-[50px_1fr_64px_1fr_195px_46px_46px] gap-1.5 items-center px-3 py-2 text-xs font-black uppercase tracking-wider text-white bg-gradient-to-r from-purple-800 via-violet-700 to-purple-800 dark:from-[#2e1065] dark:via-[#581c87] dark:to-[#3b0764] border-b border-purple-500/40 text-center shadow-xs">
                 <div>NO</div>
                 <div>NAMA</div>
                 <div>Pay</div>
@@ -55,7 +55,7 @@ export function LeaderboardTable({
                 <div className="text-[10px]">History</div>
               </div>
 
-              <div className="flex flex-col divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
+              <div className="flex flex-col divide-y divide-purple-100 dark:divide-purple-500/15">
                 {top10.map((item) => (
                   <TableRow
                     key={item.participant.id}
@@ -74,19 +74,19 @@ export function LeaderboardTable({
           </div>
         </div>
 
-        <div className="flex flex-col rounded-2xl bg-white dark:bg-zinc-900 border-2 border-zinc-200 dark:border-zinc-800 shadow-md overflow-hidden">
+        <div className="flex flex-col rounded-2xl bg-white dark:bg-[#0b0714]/95 border-2 border-purple-200/80 dark:border-purple-500/30 shadow-md dark:shadow-[0_0_28px_-10px_rgba(147,51,234,0.3)] overflow-hidden">
           {isMobile && (
-            <div className="px-3.5 py-1.5 bg-zinc-800 text-zinc-200 text-xs font-bold flex items-center justify-between border-b border-zinc-900">
+            <div className="px-3.5 py-1.5 bg-zinc-900 dark:bg-[#120924] text-purple-200 text-xs font-bold flex items-center justify-between border-b border-purple-500/30">
               <span className="flex items-center gap-1.5 font-mono">
                 <span>🥈</span>
                 <span>SLOT 11 - 20</span>
               </span>
-              <span className="text-[10px] text-zinc-400 font-mono">Geser tabel ↔</span>
+              <span className="text-[10px] text-purple-300/70 font-mono">Geser tabel ↔</span>
             </div>
           )}
           <div className="overflow-x-auto scrollbar-thin">
             <div className={`w-full min-w-0 ${isMobile ? 'min-w-[580px]' : ''}`}>
-              <div className="grid grid-cols-[50px_1fr_64px_1fr_195px_46px_46px] gap-1.5 items-center px-3 py-2 text-xs font-black uppercase tracking-wider text-white bg-emerald-700 dark:bg-emerald-800 text-center shadow-xs">
+              <div className="grid grid-cols-[50px_1fr_64px_1fr_195px_46px_46px] gap-1.5 items-center px-3 py-2 text-xs font-black uppercase tracking-wider text-white bg-gradient-to-r from-purple-800 via-violet-700 to-purple-800 dark:from-[#2e1065] dark:via-[#581c87] dark:to-[#3b0764] border-b border-purple-500/40 text-center shadow-xs">
                 <div>NO</div>
                 <div>NAMA</div>
                 <div>Pay</div>
@@ -96,7 +96,7 @@ export function LeaderboardTable({
                 <div className="text-[10px]">History</div>
               </div>
 
-              <div className="flex flex-col divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
+              <div className="flex flex-col divide-y divide-purple-100 dark:divide-purple-500/15">
                 {bottom10.map((item) => (
                   <TableRow
                     key={item.participant.id}
@@ -192,12 +192,12 @@ function TableRow({
     3: 'bg-orange-400 text-orange-950 border-orange-500 shadow-xs font-black',
   };
 
-  let rowBg = 'bg-white dark:bg-zinc-900/90 text-zinc-900 dark:text-zinc-100';
+  let rowBg = 'bg-white dark:bg-[#0b0714] text-zinc-900 dark:text-purple-50';
 
   if (p.red) {
     rowBg = 'bg-red-500 text-white font-bold dark:bg-red-700';
   } else if (isAdmin) {
-    rowBg = 'bg-amber-100/90 dark:bg-amber-950/50 text-amber-950 dark:text-amber-100 font-semibold';
+    rowBg = 'bg-amber-100/90 dark:bg-amber-950/45 text-amber-950 dark:text-amber-100 font-semibold';
   } else if (isActiveSearchHit) {
     rowBg = 'bg-yellow-200 dark:bg-yellow-900/60 ring-2 ring-yellow-400';
   } else if (isSearchHit) {
@@ -205,11 +205,11 @@ function TableRow({
   } else if (item.medal === 1) {
     rowBg = 'bg-amber-100/70 dark:bg-amber-950/30';
   } else if (item.medal === 2) {
-    rowBg = 'bg-slate-100/80 dark:bg-slate-900/40';
+    rowBg = 'bg-slate-100/80 dark:bg-[#130e24]';
   } else if (item.tieClass) {
-    rowBg = `${item.tieClass} bg-purple-50/80 dark:bg-purple-950/40`;
+    rowBg = `${item.tieClass}`;
   } else if (p.points > 0) {
-    rowBg = 'bg-emerald-50/50 dark:bg-emerald-950/20';
+    rowBg = 'bg-purple-50/70 dark:bg-purple-950/35';
   }
 
   const flashAnimClass = p.flash ? (p.flash.dir === 'up' ? 'flash-up' : 'flash-down') : '';
@@ -232,7 +232,7 @@ function TableRow({
             ? medalBadgeStyles[item.medal]
             : p.red
               ? 'bg-red-700 text-white border-red-800'
-              : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border-zinc-300 dark:border-zinc-700'
+              : 'bg-purple-50 dark:bg-[#160d29] text-purple-900 dark:text-purple-200 border-purple-200 dark:border-purple-500/35'
             }`}
         >
           {item.medal === 1 ? (
@@ -300,7 +300,7 @@ function TableRow({
               ? 'bg-emerald-600 text-white border border-emerald-700 shadow-2xs'
               : (p.pay || '').trim() !== ''
                 ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-300 dark:border-rose-900'
-                : 'bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500 border border-zinc-200 dark:border-zinc-700 hover:border-zinc-400'
+                : 'bg-zinc-100 text-zinc-400 dark:bg-[#150d26] dark:text-purple-300/50 border border-zinc-200 dark:border-purple-500/30 hover:border-purple-400'
               }`}
           >
             {p.pay || '-'}
@@ -358,7 +358,7 @@ function TableRow({
               }
             }
           }}
-          className="w-8 h-7 text-center font-bold text-xs bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700 rounded-md focus:outline-none focus:ring-1 focus:ring-emerald-500 shadow-2xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+          className="w-8 h-7 text-center font-bold text-xs bg-white dark:bg-[#130b24] text-zinc-900 dark:text-purple-50 border border-purple-200 dark:border-purple-500/35 rounded-md focus:outline-none focus:ring-1 focus:ring-purple-500 shadow-2xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
         />
 
         <button
@@ -387,7 +387,7 @@ function TableRow({
           title={p.joined ? 'Sudah absen (klik batalkan)' : 'Belum absen (klik centang)'}
           className={`w-7 h-7 rounded-md flex items-center justify-center font-black text-sm transition-all border ${p.joined
             ? 'bg-emerald-600 text-white border-emerald-700 shadow-xs'
-            : 'bg-white dark:bg-zinc-800 text-transparent border-zinc-300 dark:border-zinc-700 hover:border-emerald-500'
+            : 'bg-white dark:bg-[#130b24] text-transparent border-purple-200 dark:border-purple-500/35 hover:border-emerald-500'
             }`}
         >
           {p.joined ? '✓' : ''}
@@ -399,7 +399,7 @@ function TableRow({
           type="button"
           onClick={() => onOpenHistoryModal(p.id)}
           title="Riwayat poin"
-          className="relative w-7 h-7 rounded-md flex items-center justify-center bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors shadow-2xs"
+          className="relative w-7 h-7 rounded-md flex items-center justify-center bg-white dark:bg-[#130b24] border border-purple-200 dark:border-purple-500/35 text-purple-600/70 dark:text-purple-300/70 hover:text-purple-950 dark:hover:text-white hover:border-purple-400 transition-colors shadow-2xs"
         >
           <HistoryIcon className="w-4 h-4" />
           {p.history && p.history.length > 0 && (

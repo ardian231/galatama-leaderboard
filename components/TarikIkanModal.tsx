@@ -66,9 +66,9 @@ export function TarikIkanModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="fish-modal-title"
-        className="w-full max-w-md max-h-[88vh] flex flex-col rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-2xl overflow-hidden"
+        className="w-full max-w-md max-h-[88vh] flex flex-col rounded-3xl bg-white dark:bg-[#0c0717] border border-purple-200/80 dark:border-purple-500/35 shadow-2xl dark:shadow-[0_0_40px_-8px_rgba(168,85,247,0.45)] overflow-hidden"
       >
-        <div className="flex items-center justify-between px-6 py-5 bg-white dark:bg-zinc-900 border-b border-zinc-100 dark:border-zinc-800">
+        <div className="flex items-center justify-between px-6 py-5 bg-white dark:bg-[#080410] border-b border-purple-100 dark:border-purple-500/20">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/60 dark:border-amber-800/40 flex items-center justify-center text-amber-600 dark:text-amber-400">
               <FishIcon className="w-5 h-5" />
@@ -96,8 +96,8 @@ export function TarikIkanModal({
               <label
                 key={fish.name}
                 className={`flex items-center justify-between py-2.5 px-3 rounded-2xl cursor-pointer transition-all ${isChecked
-                    ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100 border border-emerald-200/80 dark:border-emerald-800/60 font-semibold'
-                    : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50 text-zinc-800 dark:text-zinc-200 border border-transparent'
+                    ? 'bg-purple-50 dark:bg-purple-950/50 text-purple-900 dark:text-purple-100 border border-purple-200/80 dark:border-purple-500/45 font-semibold'
+                    : 'hover:bg-purple-50/50 dark:hover:bg-[#150d26] text-zinc-800 dark:text-purple-100/90 border border-transparent'
                   }`}
               >
                 <div className="flex items-center gap-3">
@@ -106,7 +106,7 @@ export function TarikIkanModal({
                 <div className="flex items-center gap-3">
                   <span
                     className={`text-xs px-2.5 py-0.5 rounded-full font-bold tabular-nums ${isChecked
-                        ? 'bg-emerald-200/80 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100'
+                        ? 'bg-purple-200/80 dark:bg-purple-900 text-purple-900 dark:text-purple-100'
                         : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
                       }`}
                   >
@@ -116,7 +116,7 @@ export function TarikIkanModal({
                     type="checkbox"
                     checked={isChecked}
                     onChange={() => toggleFish(index)}
-                    className="w-4 h-4 rounded-md accent-emerald-600 focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                    className="w-4 h-4 rounded-md accent-purple-600 focus:ring-2 focus:ring-purple-500 cursor-pointer"
                   />
                 </div>
               </label>
@@ -124,10 +124,10 @@ export function TarikIkanModal({
           })}
         </div>
 
-        <div className="flex items-center justify-between px-6 py-4 bg-zinc-50 dark:bg-zinc-900/60 border-t border-zinc-100 dark:border-zinc-800">
+        <div className="flex items-center justify-between px-6 py-4 bg-purple-50/50 dark:bg-[#080410] border-t border-purple-100 dark:border-purple-500/20">
           <div className="flex items-baseline gap-2">
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Total:</span>
-            <span className="text-xl font-black text-emerald-600 dark:text-emerald-400 tabular-nums">
+            <span className="text-xs font-medium text-zinc-500 dark:text-purple-300/70">Total:</span>
+            <span className="text-xl font-black text-purple-600 dark:text-purple-400 tabular-nums">
               +{totalDelta} P
             </span>
           </div>
@@ -135,7 +135,7 @@ export function TarikIkanModal({
             <button
               type="button"
               onClick={handleClose}
-              className="px-4 py-2 rounded-full text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors"
+              className="px-4 py-2 rounded-full text-xs font-semibold text-zinc-600 dark:text-purple-200/70 hover:bg-purple-100/70 dark:hover:bg-purple-900/40 transition-colors"
             >
               Batal
             </button>

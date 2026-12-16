@@ -71,7 +71,7 @@ export function PodiumShowcase({ top3, onOpenFishModal }: PodiumShowcaseProps) {
                   </span>
                   <span className="text-[10px] font-mono text-zinc-400">Slot #{p.id}</span>
                 </div>
-                <p className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 truncate mt-0.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                <p className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 truncate mt-0.5 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
                   {displayName}
                 </p>
               </div>

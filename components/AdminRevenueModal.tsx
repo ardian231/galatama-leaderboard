@@ -84,9 +84,9 @@ export function AdminRevenueModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="adm-modal-title"
-        className="w-full max-w-lg max-h-[85vh] flex flex-col rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-2xl overflow-hidden"
+        className="w-full max-w-lg max-h-[85vh] flex flex-col rounded-3xl bg-white dark:bg-[#0c0717] border border-purple-200/80 dark:border-purple-500/35 shadow-2xl dark:shadow-[0_0_40px_-8px_rgba(168,85,247,0.45)] overflow-hidden"
       >
-        <div className="flex items-center justify-between px-6 py-5 bg-white dark:bg-zinc-900 border-b border-zinc-100 dark:border-zinc-800">
+        <div className="flex items-center justify-between px-6 py-5 bg-white dark:bg-[#080410] border-b border-purple-100 dark:border-purple-500/20">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/60 dark:border-emerald-800/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
               <DollarIcon className="w-5 h-5" />
@@ -109,11 +109,11 @@ export function AdminRevenueModal({
 
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/70 dark:border-zinc-800">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+            <div className="p-4 rounded-2xl bg-purple-50/60 dark:bg-[#140c26] border border-purple-200/70 dark:border-purple-500/25">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-purple-700/70 dark:text-purple-300/70">
                 TOTAL PAY
               </span>
-              <p className="text-2xl font-black text-zinc-900 dark:text-zinc-50 tabular-nums mt-1">
+              <p className="text-2xl font-black text-zinc-900 dark:text-purple-50 tabular-nums mt-1">
                 {grandTotal.toLocaleString('id-ID')}
               </p>
             </div>
@@ -169,11 +169,11 @@ export function AdminRevenueModal({
           )}
         </div>
 
-        <div className="flex justify-end px-6 py-4 bg-zinc-50 dark:bg-zinc-900/60 border-t border-zinc-100 dark:border-zinc-800">
+        <div className="flex justify-end px-6 py-4 bg-purple-50/50 dark:bg-[#080410] border-t border-purple-100 dark:border-purple-500/20">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-full text-xs font-semibold bg-zinc-200/80 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors"
+            className="px-5 py-2 rounded-full text-xs font-semibold bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-100 hover:bg-purple-200 dark:hover:bg-purple-800/60 transition-colors"
           >
             Tutup
           </button>

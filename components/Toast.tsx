@@ -16,9 +16,9 @@ export function Toast({ message, type = 'success', onClose, duration = 3000 }: T
   }, [onClose, duration]);
 
   const bgStyles = {
-    success: 'bg-emerald-800 text-emerald-50 border-emerald-700 dark:bg-emerald-950 dark:text-emerald-100 dark:border-emerald-800',
+    success: 'bg-purple-800 text-purple-50 border-purple-500/60 dark:bg-[#190b30] dark:text-purple-100 dark:border-purple-500/50 dark:shadow-[0_0_24px_-4px_rgba(168,85,247,0.5)]',
     error: 'bg-red-800 text-red-50 border-red-700 dark:bg-red-950 dark:text-red-100 dark:border-red-800',
-    info: 'bg-slate-800 text-slate-50 border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:border-slate-800',
+    info: 'bg-[#1a0d30] text-purple-50 border-purple-500/40 dark:bg-[#120924] dark:text-purple-100 dark:border-purple-500/40',
   }[type];
 
   return (

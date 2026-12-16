@@ -105,7 +105,7 @@ export function FishIcon({ className = 'w-5 h-5' }: { className?: string }) {
       <circle cx="28" cy="36" r="26" fill="#F59E0B" stroke="#78350F" strokeWidth="3" />
       <circle cx="28" cy="36" r="19" fill="#FDE68A" stroke="#78350F" strokeWidth="2" />
       <path fillRule="evenodd" fill="#78350F" d="M20 22h13a9 9 0 0 1 0 18h-6v10h-7zM27 28v6h6a3 3 0 0 0 0-6z" />
-      <circle cx="50" cy="14" r="13" fill="#16A34A" stroke="#ffffff" strokeWidth="2.5" />
+      <circle cx="50" cy="14" r="13" fill="#9333EA" stroke="#ffffff" strokeWidth="2.5" />
       <path d="M50 7 V21 M43 14 H57" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
     </svg>
   );

@@ -30,7 +30,7 @@ export function ResetConfirmDialog({ isOpen, onClose, onConfirm }: ResetConfirmD
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="reset-dialog-title"
-        className="w-full max-w-sm rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-6 overflow-hidden"
+        className="w-full max-w-sm rounded-3xl bg-white dark:bg-[#0c0717] border border-purple-200 dark:border-purple-500/35 shadow-2xl dark:shadow-[0_0_40px_-8px_rgba(168,85,247,0.45)] p-6 overflow-hidden"
       >
         <div className="flex items-center gap-3 text-red-600 dark:text-red-400 mb-3">
           <div className="w-10 h-10 rounded-2xl bg-red-100 dark:bg-red-950 flex items-center justify-center">

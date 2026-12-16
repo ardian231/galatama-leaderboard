@@ -60,24 +60,24 @@ export function StatsModal({ participants, isOpen, onClose }: StatsModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="stats-modal-title"
-        className="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden"
+        className="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl bg-white dark:bg-[#0c0717] border border-purple-200 dark:border-purple-500/35 shadow-2xl dark:shadow-[0_0_40px_-8px_rgba(168,85,247,0.45)] overflow-hidden"
       >
-        <div className="flex items-center justify-between px-6 py-4 bg-zinc-900 text-white dark:bg-zinc-950 border-b border-zinc-800">
+        <div className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-[#1e0b36] via-[#2e1065] to-[#17092b] text-white border-b border-purple-500/30">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center text-amber-400">
+            <div className="w-9 h-9 rounded-full bg-purple-950/80 border border-purple-400/40 flex items-center justify-center text-amber-400">
               <ChartIcon className="w-5 h-5" />
             </div>
             <div>
               <h2 id="stats-modal-title" className="text-xl font-bold leading-tight">
                 Statistik & Analisis Turnamen
               </h2>
-              <p className="text-sm text-zinc-400 font-medium">Ringkasan performa dan perolehan ikan</p>
+              <p className="text-sm text-purple-200/75 font-medium">Ringkasan performa dan perolehan ikan</p>
             </div>
           </div>
           <button
             onClick={onClose}
             aria-label="Tutup statistik"
-            className="p-2 rounded-full hover:bg-zinc-800 transition-colors focus:outline-none focus:ring-2 focus:ring-white"
+            className="p-2 rounded-full hover:bg-purple-800/50 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400"
           >
             <CloseIcon className="w-5 h-5" />
           </button>
@@ -85,26 +85,26 @@ export function StatsModal({ participants, isOpen, onClose }: StatsModalProps) {
 
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700">
-              <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">TOTAL POIN</span>
-              <p className="text-2xl font-black text-emerald-700 dark:text-emerald-400 tabular-nums mt-0.5">
+            <div className="p-3.5 rounded-2xl bg-purple-50/70 dark:bg-[#140c26] border border-purple-200 dark:border-purple-500/25">
+              <span className="text-xs font-semibold text-purple-700/70 dark:text-purple-300/70">TOTAL POIN</span>
+              <p className="text-2xl font-black text-purple-700 dark:text-purple-400 tabular-nums mt-0.5">
                 {totalPoints}
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700">
-              <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">PESERTA TERISI</span>
-              <p className="text-2xl font-black text-zinc-900 dark:text-zinc-50 tabular-nums mt-0.5">
+            <div className="p-3.5 rounded-2xl bg-purple-50/70 dark:bg-[#140c26] border border-purple-200 dark:border-purple-500/25">
+              <span className="text-xs font-semibold text-purple-700/70 dark:text-purple-300/70">PESERTA TERISI</span>
+              <p className="text-2xl font-black text-zinc-900 dark:text-purple-50 tabular-nums mt-0.5">
                 {filledSlots} <span className="text-sm font-normal text-zinc-400">/ 20</span>
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700">
-              <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">KEHADIRAN</span>
-              <p className="text-2xl font-black text-zinc-900 dark:text-zinc-50 tabular-nums mt-0.5">
+            <div className="p-3.5 rounded-2xl bg-purple-50/70 dark:bg-[#140c26] border border-purple-200 dark:border-purple-500/25">
+              <span className="text-xs font-semibold text-purple-700/70 dark:text-purple-300/70">KEHADIRAN</span>
+              <p className="text-2xl font-black text-zinc-900 dark:text-purple-50 tabular-nums mt-0.5">
                 {totalJoined} <span className="text-sm font-normal text-zinc-400">({Math.round((totalJoined / 20) * 100)}%)</span>
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700">
-              <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">STATUS BAYAR</span>
+            <div className="p-3.5 rounded-2xl bg-purple-50/70 dark:bg-[#140c26] border border-purple-200 dark:border-purple-500/25">
+              <span className="text-xs font-semibold text-purple-700/70 dark:text-purple-300/70">STATUS BAYAR</span>
               <p className="text-2xl font-black text-emerald-700 dark:text-emerald-400 tabular-nums mt-0.5">
                 {totalPaid} <span className="text-sm font-normal text-zinc-400">({Math.round((totalPaid / 20) * 100)}%)</span>
               </p>
@@ -169,10 +169,10 @@ export function StatsModal({ participants, isOpen, onClose }: StatsModalProps) {
                 {topFish.map(([name, count]) => (
                   <div
                     key={name}
-                    className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between"
+                    className="p-3 rounded-xl bg-purple-50/70 dark:bg-[#140c26] border border-purple-200 dark:border-purple-500/25 flex items-center justify-between"
                   >
-                    <span className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">{name}</span>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 tabular-nums">
+                    <span className="text-sm font-semibold text-zinc-800 dark:text-purple-100">{name}</span>
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300 tabular-nums">
                       {count}x
                     </span>
                   </div>
@@ -182,11 +182,11 @@ export function StatsModal({ participants, isOpen, onClose }: StatsModalProps) {
           </div>
         </div>
 
-        <div className="flex justify-end px-6 py-3.5 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800">
+        <div className="flex justify-end px-6 py-3.5 bg-purple-50/50 dark:bg-[#080410] border-t border-purple-200 dark:border-purple-500/20">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-full text-sm font-bold bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors"
+            className="px-5 py-2 rounded-full text-sm font-bold bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-100 hover:bg-purple-200 dark:hover:bg-purple-800/60 transition-colors"
           >
             Tutup
           </button>

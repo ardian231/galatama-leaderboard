@@ -58,11 +58,11 @@ export function FloatingSearchBar({
           onClick={onOpen}
           title="Cari Peserta (Ctrl+F)"
           aria-label="Buka pencarian"
-          className="fixed bottom-5 right-4 sm:bottom-8 sm:right-6 z-40 flex items-center justify-center w-10 h-10 sm:w-auto sm:px-3.5 sm:py-2 gap-2 rounded-full bg-zinc-900/95 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all font-semibold text-xs border border-zinc-700/80 dark:border-zinc-300/80 backdrop-blur-xs"
+          className="fixed bottom-5 right-4 sm:bottom-8 sm:right-6 z-40 flex items-center justify-center w-10 h-10 sm:w-auto sm:px-3.5 sm:py-2 gap-2 rounded-full bg-[#120a24]/95 text-purple-50 dark:bg-[#140b29]/95 dark:text-purple-100 shadow-xl dark:shadow-[0_0_20px_-4px_rgba(168,85,247,0.45)] hover:shadow-2xl hover:scale-105 active:scale-95 transition-all font-semibold text-xs border border-purple-500/45 backdrop-blur-xs"
         >
-          <SearchIcon className="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" />
+          <SearchIcon className="w-4 h-4 text-purple-400 shrink-0" />
           <span className="hidden sm:inline">Cari Peserta</span>
-          <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-zinc-800 dark:bg-zinc-200 text-zinc-300 dark:text-zinc-700">
+          <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-purple-950/90 text-purple-200 border border-purple-500/30">
             Ctrl+F
           </kbd>
         </button>
@@ -73,8 +73,8 @@ export function FloatingSearchBar({
           role="search"
           className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-xl px-4 animate-in slide-in-from-bottom-4 duration-200"
         >
-          <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-zinc-900/95 dark:bg-zinc-950/95 text-white backdrop-blur-md shadow-2xl border border-zinc-700/80">
-            <SearchIcon className="w-5 h-5 text-zinc-400 shrink-0" />
+          <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0e081c]/95 text-white backdrop-blur-md shadow-2xl dark:shadow-[0_0_30px_-5px_rgba(168,85,247,0.45)] border border-purple-500/45">
+            <SearchIcon className="w-5 h-5 text-purple-400 shrink-0" />
             <input
               ref={inputRef}
               type="text"
@@ -89,13 +89,13 @@ export function FloatingSearchBar({
                 }
               }}
               placeholder="Ketik display nama... (Enter = Tarik Ikan)"
-              className="flex-1 bg-transparent border-none text-white text-base focus:outline-none placeholder:text-zinc-400"
+              className="flex-1 bg-transparent border-none text-white text-base focus:outline-none placeholder:text-purple-300/50"
             />
 
             {searchQuery.trim() !== '' && (
               <span
                 className={`text-xs px-2.5 py-1 rounded-full font-bold tabular-nums shrink-0 ${matchCount > 0
-                    ? 'bg-emerald-900/80 text-emerald-300'
+                    ? 'bg-purple-600/30 text-purple-200 border border-purple-400/40'
                     : 'bg-red-900/80 text-red-300'
                   }`}
               >

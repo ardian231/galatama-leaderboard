@@ -367,7 +367,7 @@ export default function Home() {
   const activeHistoryParticipant = tournament.participants.find((p) => p.id === historyModalId) || null;
 
   return (
-    <div className={`min-h-screen flex flex-col items-center justify-start bg-[#f0f2f5] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-50 transition-colors p-1.5 sm:p-2 xl:p-2 overflow-x-hidden ${isMobile ? 'w-full' : ''}`}>
+    <div className={`min-h-screen flex flex-col items-center justify-start futuristic-bg text-zinc-900 dark:text-purple-50 transition-colors p-1.5 sm:p-2 xl:p-2 overflow-x-hidden ${isMobile ? 'w-full' : ''}`}>
       <div
         ref={wrapRef}
         className={`flex flex-col gap-2.5 shrink-0 ${
@@ -387,15 +387,15 @@ export default function Home() {
           onExport={handleExport}
         />
 
-        <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 px-2">
+        <div className="flex items-center justify-between text-xs text-purple-900/70 dark:text-purple-300/80 px-2">
           <div className="flex items-center gap-2">
             <span
-              className={`w-2 h-2 rounded-full ${isSyncing ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'
+              className={`w-2 h-2 rounded-full ${isSyncing ? 'bg-amber-500 animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.8)]' : 'bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.9)]'
                 }`}
             />
-            <span className="font-semibold">{isSyncing ? 'Menyimpan perubahan...' : 'Tersinkronisasi'}</span>
+            <span className="font-semibold tracking-wide">{isSyncing ? 'Menyimpan perubahan...' : 'Tersinkronisasi'}</span>
           </div>
-          <span className="font-mono text-xs opacity-75">
+          <span className="font-mono text-xs opacity-80">
             20 Slot Peserta · {tournament.lastUpdated ? new Date(tournament.lastUpdated).toLocaleTimeString('id-ID') : 'baru saja'}
           </span>
         </div>
@@ -409,7 +409,7 @@ export default function Home() {
 
         {isLoading ? (
           <div className="py-24 flex flex-col items-center justify-center gap-3 text-center">
-            <div className="w-8 h-8 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
             <p className="text-sm font-semibold text-zinc-400">Memuat data klasemen...</p>
           </div>
         ) : (
