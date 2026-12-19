@@ -11,36 +11,7 @@
       "joined": false,
       "red": false,
       "slotTime": 0,
-      "history": [
-        {
-          "id": "1vfwai9",
-          "delta": 1,
-          "after": 1,
-          "time": 1797186925951,
-          "label": "Manual"
-        },
-        {
-          "id": "98l01ta",
-          "delta": 1,
-          "after": 2,
-          "time": 1797186927078,
-          "label": "Manual"
-        },
-        {
-          "id": "88diq0k",
-          "delta": -1,
-          "after": 1,
-          "time": 1797186928390,
-          "label": "Manual"
-        },
-        {
-          "id": "b6mpjqe",
-          "delta": -1,
-          "after": 0,
-          "time": 1797186928783,
-          "label": "Manual"
-        }
-      ],
+      "history": [],
       "flash": null
     },
     {
@@ -306,22 +277,7 @@
       "joined": false,
       "red": false,
       "slotTime": 1,
-      "history": [
-        {
-          "id": "yurk05y",
-          "delta": 1,
-          "after": 1,
-          "time": 1797185754373,
-          "label": "Secret"
-        },
-        {
-          "id": "masmc90",
-          "delta": -1,
-          "after": 0,
-          "time": 1797185761117,
-          "label": "Manual"
-        }
-      ],
+      "history": [],
       "flash": null
     }
   ],
