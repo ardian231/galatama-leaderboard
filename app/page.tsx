@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { TournamentState, Participant, TournamentSettings } from '@/types/tournament';
-import { getInitialTournamentState } from '@/lib/constants';
+import { getInitialTournamentState, FLASH_DURATION_MS } from '@/lib/constants';
 import { calculateRankings, syncBinPoints } from '@/lib/ranking';
 import { HeaderToolbar } from '@/components/HeaderToolbar';
 import { TableHeroBanner } from '@/components/TableHeroBanner';
@@ -235,6 +235,29 @@ export default function Home() {
     },
     [updateTournamentState]
   );
+
+  // Clear transient row flash highlights after FLASH_DURATION_MS without re-saving
+  useEffect(() => {
+    const activeFlashes = tournament.participants.filter((p) => p.flash);
+    if (activeFlashes.length === 0) return;
+
+    const now = Date.now();
+    const nextExpiry = Math.min(
+      ...activeFlashes.map((p) => Math.max(0, p.flash!.time + FLASH_DURATION_MS - now))
+    );
+
+    const timer = setTimeout(() => {
+      const cutoff = Date.now() - FLASH_DURATION_MS;
+      setTournament((prev) => ({
+        ...prev,
+        participants: prev.participants.map((p) =>
+          p.flash && p.flash.time <= cutoff ? { ...p, flash: null } : p
+        ),
+      }));
+    }, nextExpiry + 10);
+
+    return () => clearTimeout(timer);
+  }, [tournament.participants]);
 
   // Direct manual commit of points delta (e.g. ± input or + button)
   const handleCommitDelta = useCallback(

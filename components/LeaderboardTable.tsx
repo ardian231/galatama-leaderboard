@@ -202,12 +202,12 @@ function TableRow({
     rowBg = 'bg-yellow-200 dark:bg-yellow-900/60 ring-2 ring-yellow-400';
   } else if (isSearchHit) {
     rowBg = 'bg-yellow-100 dark:bg-yellow-950/40';
+  } else if (item.tieClass) {
+    rowBg = `${item.tieClass}`;
   } else if (item.medal === 1) {
     rowBg = 'bg-amber-100/70 dark:bg-amber-950/30';
   } else if (item.medal === 2) {
     rowBg = 'bg-slate-100/80 dark:bg-[#130e24]';
-  } else if (item.tieClass) {
-    rowBg = `${item.tieClass}`;
   } else if (p.points > 0) {
     rowBg = 'bg-purple-50/70 dark:bg-purple-950/35';
   }

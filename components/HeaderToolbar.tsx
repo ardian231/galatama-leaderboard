@@ -129,7 +129,7 @@ export function HeaderToolbar({
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className="text-sm sm:text-base font-black tracking-tight text-zinc-900 dark:text-purple-50 uppercase font-mono">
-                  {settings.title ? settings.title.toUpperCase() : 'KLASEMEN GALATAMA'}
+                  {settings.title ? settings.title.toUpperCase() : 'KPR GALATAMA'}
                 </span>
                 <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase bg-purple-100 dark:bg-purple-950/90 text-purple-800 dark:text-purple-200 border border-purple-300 dark:border-purple-500/50 dark:shadow-[0_0_12px_-3px_rgba(168,85,247,0.55)] tracking-wider">
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-500 dark:bg-purple-400 animate-pulse" />

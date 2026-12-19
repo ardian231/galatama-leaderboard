@@ -12,10 +12,50 @@ export const TIE_COLORS_COUNT = 5;
 export const TIE_RANK_LIMIT = 10;
 
 /**
- * Sorts participants primarily by points descending, secondarily by ID ascending.
+ * Extracts caught fish names from a history label, ignoring manual/BIN adjustments.
+ */
+export function extractFishNames(label?: string): string[] {
+  const normalized = (label || '').trim().toLowerCase();
+  if (!normalized || normalized === 'manual' || normalized.includes('bin')) {
+    return [];
+  }
+  return (label || '')
+    .split(' + ')
+    .map((name) => name.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Returns the earliest timestamp at which the participant entered their current point total.
+ */
+function getScoreTimestamp(participant: Participant): number {
+  if (participant.points <= 0 || !participant.history || participant.history.length === 0) {
+    return Number.MAX_SAFE_INTEGER;
+  }
+
+  let reachedTime = Number.MAX_SAFE_INTEGER;
+  for (let i = participant.history.length - 1; i >= 0; i--) {
+    const entry = participant.history[i];
+    if (entry.after === participant.points) {
+      reachedTime = entry.time;
+    } else {
+      break;
+    }
+  }
+  return reachedTime;
+}
+
+/**
+ * Sorts participants primarily by points descending, secondarily by earliest
+ * timestamp reaching the current score (for tie-breakers), then by ID ascending.
  */
 export function getSortedParticipants(participants: Participant[]): Participant[] {
-  return [...participants].sort((a, b) => (b.points - a.points) || (a.id - b.id));
+  return [...participants].sort(
+    (a, b) =>
+      (b.points - a.points) ||
+      (getScoreTimestamp(a) - getScoreTimestamp(b)) ||
+      (a.id - b.id)
+  );
 }
 
 /**
@@ -65,7 +105,7 @@ export function calculateRankings(participants: Participant[]): SortedParticipan
     let tieClass: string | undefined;
 
     if (participant.points > 0 && rank <= TIE_RANK_LIMIT && tieColorMap[participant.points] !== undefined) {
-      tieClass = `tie-${tieColorMap[participant.points]}`;
+      tieClass = `tie-group-${tieColorMap[participant.points]}`;
     }
 
     let medal: 1 | 2 | 3 | undefined;

@@ -9,7 +9,7 @@ const lexend = Lexend({
 });
 
 export const metadata: Metadata = {
-  title: "Klasemen Galatama (Galtam) | Live Tournament Leaderboard",
+  title: "KPR GALATAMA | Live Tournament Leaderboard",
   description: "Platform pencatatan skor, klasemen real-time, dan manajemen turnamen mancing Galatama Fish It secara profesional.",
   keywords: ["Klasemen Galatama", "Galtam", "Roblox Fish It", "Mancing Galatama", "Turnamen Leaderboard"],
   icons: {

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Participant } from '@/types/tournament';
-import { calculateRankings } from '@/lib/ranking';
+import { calculateRankings, extractFishNames } from '@/lib/ranking';
 import { CloseIcon, ChartIcon } from './Icons';
 
 interface StatsModalProps {
@@ -31,15 +31,9 @@ export function StatsModal({ participants, isOpen, onClose }: StatsModalProps) {
   const fishCountMap: Record<string, number> = {};
   participants.forEach((p) => {
     p.history.forEach((h) => {
-      if (h.label && h.label !== 'Manual' && !h.label.includes('Bin')) {
-        const fishNames = h.label.split(' + ');
-        fishNames.forEach((name) => {
-          const trimmed = name.trim();
-          if (trimmed) {
-            fishCountMap[trimmed] = (fishCountMap[trimmed] || 0) + 1;
-          }
-        });
-      }
+      extractFishNames(h.label).forEach((name) => {
+        fishCountMap[name] = (fishCountMap[name] || 0) + 1;
+      });
     });
   });
 

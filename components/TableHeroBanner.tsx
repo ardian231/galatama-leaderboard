@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { Participant, TournamentSettings } from '@/types/tournament';
-import { SortedParticipantResult } from '@/lib/ranking';
+import { SortedParticipantResult, extractFishNames } from '@/lib/ranking';
 
 interface TableHeroBannerProps {
   settings: TournamentSettings;
@@ -21,7 +21,8 @@ export function TableHeroBanner({
   // Aggregate tournament metrics
   const totalPoints = participants.reduce((acc, p) => acc + (p.points || 0), 0);
   const totalFishCaught = participants.reduce((acc, p) => {
-    return acc + (p.history ? p.history.filter((h) => h.label !== 'Manual' && h.label !== 'Bonus BIN').length : 0);
+    if (!p.history) return acc;
+    return acc + p.history.reduce((sum, h) => sum + extractFishNames(h.label).length, 0);
   }, 0);
   const totalJoined = participants.filter((p) => p.joined).length;
 
@@ -98,7 +99,7 @@ export function TableHeroBanner({
               🎣
             </span>
             <span className="text-xs font-black tracking-tight text-zinc-900 dark:text-purple-50 lowercase font-mono">
-              galatama<span className="text-purple-600 dark:text-purple-400 font-extrabold">.arena</span>
+              KPR<span className="text-purple-600 dark:text-purple-400 font-extrabold"> GALATAMA</span>
             </span>
             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-black bg-purple-500/20 text-purple-800 dark:text-purple-200 border border-purple-500/35">
               <span className="w-1.5 h-1.5 rounded-full bg-purple-500 dark:bg-purple-400 animate-pulse" />

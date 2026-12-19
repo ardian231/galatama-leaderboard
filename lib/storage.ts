@@ -28,7 +28,15 @@ export function readTournamentData(): TournamentState {
       return initialState;
     }
 
-    return parsed as TournamentState;
+    const sanitized: TournamentState = {
+      ...(parsed as TournamentState),
+      participants: (parsed as TournamentState).participants.map((p) => ({
+        ...p,
+        flash: null,
+      })),
+    };
+
+    return sanitized;
   } catch (error) {
     console.error('Error reading tournament data:', error);
     return getInitialTournamentState();
@@ -43,6 +51,10 @@ export function saveTournamentData(data: TournamentState): boolean {
 
     const stateToSave: TournamentState = {
       ...data,
+      participants: data.participants.map((p) => ({
+        ...p,
+        flash: null,
+      })),
       lastUpdated: Date.now(),
     };
 
